@@ -1,0 +1,15 @@
+
+@use 'variables';
+@use 'typography';
+
+%button-general {
+   color: variables.$color-white;
+   cursor: pointer;
+   font-size: typography.$typography-base;
+   background-color: variables.$color-black-movies;
+   transition: all .3s ease;
+
+   &:hover {
+      background-color: variables.$color-red-movies;
+   }
+}

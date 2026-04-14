@@ -1,0 +1,59 @@
+
+@mixin flex-align-items($justify: center, $align: center, $direction: column, $gap: .3rem, $wrap: nowrap) {
+   display: flex;
+   justify-content: $justify;
+   align-content: $align;
+   flex-direction: $direction;
+   gap: $gap;
+   flex-wrap: $wrap;
+}
+
+@mixin grid-align-items($repeat: 1, $unit: 1fr, $gap: .6rem) {
+   display: grid;
+   grid-template-columns: repeat($repeat, $unit);
+   gap: $gap;
+}
+
+@mixin grid-align-col($align: center, $unit: auto, $gap: .6rem) {
+   align-items: $align;
+   display: grid;
+   grid-template-columns: $unit;
+   gap: $gap;
+}
+
+
+$mobile: 576;
+$tablet: 768;
+$large-device: 992;
+$desktop: 1200;
+
+
+@mixin device_mobile {
+   @media only screen and (max-width: ($mobile * 1px)) {
+      @content;
+   }
+}
+
+@mixin device_tablet {
+   @media only screen and (min-width: ($mobile + 1px)) and (max-width: ($tablet * 1px)) {
+      @content;
+   }
+}
+
+@mixin device_large {
+   @media only screen and (min-width: ($tablet + 1px)) and (max-width: ($large-device * 1px)) {
+      @content;
+   }
+}
+
+@mixin device_desktop {
+   @media only screen and (min-width: ($large-device + 1px)) and (max-width: ($desktop * 1px)) {
+      @content;
+   }
+}
+
+@mixin device_large_desktop {
+   @media only screen and (min-width: ($desktop + 1px)) {
+      @content;
+   }
+}

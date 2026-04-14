@@ -1,0 +1,16 @@
+
+@use 'mixins';
+@use 'variables';
+
+$typography-base: variables.calc-size(10, 16);
+
+html {
+   font-size: $typography-base;
+}
+
+$typography-lead: 2.2rem ;
+$typography-title: 2rem;
+$typography-subtitle: 1.8rem;
+$typography-text: 1.4rem;
+$typography-small: 1.2rem;
+$typography-xsmall: 1rem;

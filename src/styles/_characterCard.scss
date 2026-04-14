@@ -1,0 +1,86 @@
+
+@use 'mixins';
+@use 'variables';
+@use 'typography';
+@use 'buttons';
+
+
+.character {
+   @include mixins.flex-align-items();
+   background-color: variables.$color-brown-light;
+   border-radius: variables.$border-radius-base;
+   padding: variables.$padding-base;
+
+   &-image {
+      position: relative;
+
+      &--elem {
+         border-radius: variables.$border-radius-base;
+         display: block;
+         height: 100%;
+         width: 100%;
+      }
+
+      &--status {
+         background-color: variables.$color-red-movies;
+         border-radius: .15rem;
+         margin: .3rem;
+         padding: .3rem;
+         left: 0;
+         top: 0;
+         font-size: 1rem;
+         position: absolute;
+
+         @include mixins.device_mobile {
+            background-color: aqua;
+         }
+
+         @include mixins.device_tablet {
+            background-color: limegreen;
+         }
+
+         @include mixins.device_large {
+            background-color: lightgreen;
+         }
+
+         @include mixins.device_desktop {
+            background-color: magenta;
+         }
+
+         @include mixins.device_large_desktop {
+            background-color: lightsalmon;
+         }
+      }
+   }
+
+   &-info {
+      @include mixins.grid-align-col($align: center, $unit: 1fr auto, $gap: .6rem);
+      @extend %button-general;
+      background-color: variables.$color-black-grey;
+      border-radius: variables.$border-radius-base;
+      padding: variables.$padding-base;
+      overflow: hidden;
+
+      &--name {
+         color: variables.$color-white;
+         font-size: typography.$typography-lead ;
+         text-overflow: ellipsis;
+         overflow: hidden;
+         width: 90%;
+         white-space: nowrap;
+         text-align: left;
+      }
+
+      &--specie {
+         background-color: variables.$color-red-movies;
+         border-radius: variables.$border-radius-base * 0.5;
+         color: variables.$color-white;
+         font-size: typography.$typography-text * 0.8;
+         padding: variables.$padding-base * 0.3;
+         align-self: center;
+         display: block;
+         height: fit-content;
+      }
+   }
+}
+

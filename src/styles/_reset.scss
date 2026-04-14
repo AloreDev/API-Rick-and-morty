@@ -1,0 +1,117 @@
+
+@use 'mixins';
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+* {
+   font-size: inherit;
+   font-family: inherit;
+   margin: 0;
+   padding: 0;
+   user-select: none;
+   -webkit-user-select: none;
+   -ms-user-select: none;
+   -webkit-user-drag: none;
+   // touch-action: none;
+}
+
+html,
+body {
+   touch-action: manipulation;
+}
+
+body {
+   height: 100vh;
+   font-size: 1rem;
+   user-select: none;
+   -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+   display: block;
+   max-width: 100%;
+}
+
+img {
+   user-select: none;
+   /* Evita la selección */
+   -webkit-user-drag: none;
+   /* Evita el arrastre en Safari */
+   -webkit-tap-highlight-color: transparent;
+   /* Elimina el resaltado en iOS */
+   touch-action: manipulation;
+}
+
+img:focus {
+   outline: none;
+}
+
+input,
+button,
+textarea,
+select {
+   font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+   overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+b,
+strong,
+i,
+em,
+mark,
+small,
+del,
+ins,
+sub,
+sup,
+code,
+pre,
+a,
+li,
+div {
+   letter-spacing: .01em;
+}
+
+b,
+strong {
+   font-weight: 600;
+}
+
+i,
+em {
+   font-style: italic;
+}
+
+ul,
+ol {
+   list-style-type: none;
+}
+
+#root,
+#__next {
+   isolation: isolate;
+}

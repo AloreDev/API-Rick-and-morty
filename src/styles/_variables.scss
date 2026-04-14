@@ -1,0 +1,14 @@
+
+$color-white: #FFFFFF;
+$color-black-movies: #131e29;
+$color-red-movies: #ea0029;
+$color-black-grey: #242424;
+$color-brown-light: #726f5d;
+
+$padding-base: .6rem;
+$margin-base: .6rem;
+$border-radius-base: .375rem;
+
+@function calc-size($n1: 1, $n2: 1) {
+   @return percentage($n1 / $n2) * 1rem;
+}
