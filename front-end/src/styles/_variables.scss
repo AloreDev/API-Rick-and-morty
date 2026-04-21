@@ -10,5 +10,5 @@ $margin-base: .6rem;
 $border-radius-base: .375rem;
 
 @function calc-size($n1: 1, $n2: 1) {
-   @return percentage($n1 / $n2) * 1rem;
+   @return calc((($n1 / $n2) * 1rem));
 }
