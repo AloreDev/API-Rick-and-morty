@@ -1,28 +1,20 @@
 
-interface User {
+import { Schema, model } from "mongoose"
+
+export interface User {
    id: number
    name: string
    lastName: string
    document: string
 }
 
-export const users:User[] = [
+const UsersSchema = new Schema<User>(
    {
-      id: 1,
-      name: 'Alejandro',
-      lastName: 'Orozco',
-      document: '123456789',
-   },
-   {
-      id: 2,
-      name: 'María',
-      lastName: 'Gómez',
-      document: '987654321',
-   },
-   {
-      id: 3,
-      name: 'Carlos',
-      lastName: 'Rodríguez',
-      document: '555555555',
-   },
-]
+      id: { type: Number, required: true, unique: true },
+      name: { type: String, required: true },
+      lastName: { type: String, required: true },
+      document: { type: String, required: true },
+   }
+)
+
+export const UserModel = model<User>('Users', UsersSchema)

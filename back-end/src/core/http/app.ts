@@ -2,7 +2,7 @@
 import express from 'express'
 import dotenv from 'dotenv'
 import morgan from 'morgan'
-import router from './src/routes/users.routes'
+import router from '../../routes/users.routes'
 
 dotenv.config()
 const app = express()
